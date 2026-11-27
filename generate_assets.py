@@ -110,8 +110,8 @@ def hero():
     bg_rain = rain_layer(
         W, H, step=26, cell=16, seed=11,
         dim=GREEN_DIM, bright=GREEN,
-        opacity=(0.10, 0.26), bright_ratio=0.14,
-        dur=(9.0, 18.0), prefix="b",
+        opacity=(0.13, 0.30), bright_ratio=0.18,
+        dur=(7.0, 14.0), prefix="b",
     )
 
     figure_rain = rain_layer(
