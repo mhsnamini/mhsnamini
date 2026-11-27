@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/banner.svg" alt="Mohsen Amini — root access granted" width="100%" />
+  <img src="https://raw.githubusercontent.com/mhsnamini/mhsnamini/main/assets/banner.svg" alt="Mohsen Amini — root access granted" width="100%" />
 </p>
 
 <p align="center">
@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/status.svg" alt="system status" width="100%" />
+  <img src="https://raw.githubusercontent.com/mhsnamini/mhsnamini/main/assets/status.svg" alt="system status" width="100%" />
 </p>
 
 <!--

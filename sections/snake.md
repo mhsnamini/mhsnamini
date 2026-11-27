@@ -1,4 +1,4 @@
-<p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/mhsnamini/mhsnamini/main/assets/divider.svg" width="100%" alt="" /></p>
 
 <h2 align="center"><code>&gt; tail -f ./contributions</code></h2>
 

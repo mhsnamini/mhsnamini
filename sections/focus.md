@@ -1,9 +1,9 @@
-<p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/mhsnamini/mhsnamini/main/assets/divider.svg" width="100%" alt="" /></p>
 
 <h2 align="center"><code>&gt; ./status --current</code></h2>
 
 <p align="center">
-  <img src="./assets/terminal.svg" width="820" alt="terminal session" />
+  <img src="https://raw.githubusercontent.com/mhsnamini/mhsnamini/main/assets/terminal.svg" width="820" alt="terminal session" />
 </p>
 
 <table align="center" border="0" cellspacing="0" cellpadding="4">

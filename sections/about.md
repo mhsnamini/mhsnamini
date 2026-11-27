@@ -1,11 +1,11 @@
-<p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/mhsnamini/mhsnamini/main/assets/divider.svg" width="100%" alt="" /></p>
 
 <h2 align="center"><code>&gt; whoami</code></h2>
 
 <table align="center" border="0" cellspacing="0" cellpadding="6">
   <tr>
     <td width="320" align="center" valign="middle">
-      <img src="./assets/hacker.svg" width="300" alt="Hooded hacker built from 0s and 1s" />
+      <img src="https://raw.githubusercontent.com/mhsnamini/mhsnamini/main/assets/hacker.svg" width="300" alt="Hooded hacker built from 0s and 1s" />
     </td>
     <td valign="middle">
       <p>

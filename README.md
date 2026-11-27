@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/banner.svg" alt="Mohsen Amini — root access granted" width="100%" />
+  <img src="https://raw.githubusercontent.com/mhsnamini/mhsnamini/main/assets/banner.svg" alt="Mohsen Amini — root access granted" width="100%" />
 </p>
 
 <p align="center">
@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/status.svg" alt="system status" width="100%" />
+  <img src="https://raw.githubusercontent.com/mhsnamini/mhsnamini/main/assets/status.svg" alt="system status" width="100%" />
 </p>
 
 <!--
@@ -20,14 +20,14 @@
   └──────────────────────────────────────────────────────────────┘
 -->
 
-<p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/mhsnamini/mhsnamini/main/assets/divider.svg" width="100%" alt="" /></p>
 
 <h2 align="center"><code>&gt; whoami</code></h2>
 
 <table align="center" border="0" cellspacing="0" cellpadding="6">
   <tr>
     <td width="320" align="center" valign="middle">
-      <img src="./assets/hacker.svg" width="300" alt="Hooded hacker built from 0s and 1s" />
+      <img src="https://raw.githubusercontent.com/mhsnamini/mhsnamini/main/assets/hacker.svg" width="300" alt="Hooded hacker built from 0s and 1s" />
     </td>
     <td valign="middle">
       <p>
@@ -56,12 +56,12 @@
   <sub><code>root@mhsnamini:~$</code> <strong>turning coffee into shipped products since 2020</strong> <code>_</code></sub>
 </p>
 
-<p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/mhsnamini/mhsnamini/main/assets/divider.svg" width="100%" alt="" /></p>
 
 <h2 align="center"><code>&gt; ./status --current</code></h2>
 
 <p align="center">
-  <img src="./assets/terminal.svg" width="820" alt="terminal session" />
+  <img src="https://raw.githubusercontent.com/mhsnamini/mhsnamini/main/assets/terminal.svg" width="820" alt="terminal session" />
 </p>
 
 <table align="center" border="0" cellspacing="0" cellpadding="4">
@@ -77,7 +77,7 @@
   </tr>
 </table>
 
-<p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/mhsnamini/mhsnamini/main/assets/divider.svg" width="100%" alt="" /></p>
 
 <h2 align="center"><code>&gt; cat ./tech-stack</code></h2>
 
@@ -120,7 +120,7 @@
   </tr>
 </table>
 
-<p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/mhsnamini/mhsnamini/main/assets/divider.svg" width="100%" alt="" /></p>
 
 <h2 align="center"><code>&gt; ls ./projects --featured</code></h2>
 
@@ -162,7 +162,7 @@
   </p>
 </details>
 
-<p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/mhsnamini/mhsnamini/main/assets/divider.svg" width="100%" alt="" /></p>
 
 <h2 align="center"><code>&gt; what i build</code></h2>
 
@@ -179,7 +179,7 @@
   <img src="https://img.shields.io/badge/CI-Automation-0b6b35?style=for-the-badge&labelColor=000000&logo=githubactions&logoColor=00ff6a" alt="Automation" />
 </p>
 
-<p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/mhsnamini/mhsnamini/main/assets/divider.svg" width="100%" alt="" /></p>
 
 <h2 align="center"><code>&gt; ./metrics --live</code></h2>
 
@@ -202,7 +202,7 @@
   <img src="https://github-profile-trophy.vercel.app/?username=mhsnamini&theme=matrix&no-frame=true&no-bg=true&column=7&margin-w=12&margin-h=12" alt="Trophies" />
 </p>
 
-<p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/mhsnamini/mhsnamini/main/assets/divider.svg" width="100%" alt="" /></p>
 
 <h2 align="center"><code>&gt; tail -f ./contributions</code></h2>
 
@@ -210,7 +210,7 @@
   <img src="https://raw.githubusercontent.com/mhsnamini/mhsnamini/output/github-contribution-grid-snake-dark.svg" alt="contribution snake" width="100%" />
 </p>
 
-<p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/mhsnamini/mhsnamini/main/assets/divider.svg" width="100%" alt="" /></p>
 
 <h2 align="center"><code>&gt; cat ./philosophy.txt</code></h2>
 
@@ -226,7 +226,7 @@ $ cat philosophy.txt
   <sub><em>“Build products that look sharp, feel effortless, and solve real problems.”</em></sub>
 </p>
 
-<p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/mhsnamini/mhsnamini/main/assets/divider.svg" width="100%" alt="" /></p>
 
 <h2 align="center"><code>&gt; ssh contact@mhsnamini</code></h2>
 
@@ -254,4 +254,4 @@ $ cat philosophy.txt
 
 ---
 
-<p align="center"><sub><code>⟳ last sync: 2026-11-27 13:32 UTC</code></sub></p>
+<p align="center"><sub><code>⟳ last sync: 2026-11-27 13:39 UTC</code></sub></p>
