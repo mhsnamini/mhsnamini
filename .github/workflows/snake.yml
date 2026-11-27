@@ -20,7 +20,7 @@ jobs:
         with:
           github_user_name: mhsnamini
           outputs: |
-            dist/github-contribution-grid-snake-dark.svg?color_snake=00FF6A&color_dots=%23052e18,%230a6b36,%231fc96a,%2300c853,%2300ff6a
+            dist/github-contribution-grid-snake-dark.svg?color_snake=00FF6A&color_dots=%230b3d22,%2312753f,%231aa85a,%2300d15e,%2300ff6a
       - name: Push to output branch
         uses: crazy-max/ghaction-github-pages@v3
         with:
