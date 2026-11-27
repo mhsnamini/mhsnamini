@@ -1,7 +1,3 @@
-<p align="center"><img src="https://raw.githubusercontent.com/mhsnamini/mhsnamini/main/assets/divider.svg" width="100%" alt="" /></p>
-
-<h2 align="center"><code>&gt; ssh contact@mhsnamini</code></h2>
-
 <p align="center">
   <a href="https://github.com/mhsnamini">
     <img src="https://img.shields.io/badge/GitHub-mhsnamini-0b6b35?style=for-the-badge&labelColor=000000&logo=github&logoColor=00ff6a" alt="GitHub" />
@@ -14,12 +10,6 @@
   </a>
 </p>
 
-<br>
-
 <p align="center">
-  <code>0x01 · ROOT ACCESS GRANTED · SEE YOU ON THE OTHER SIDE</code>
-</p>
-
-<p align="center">
-  <sub><strong>UIXForge</strong> — crafting premium user experiences, one component at a time.</sub>
+  <sub><code>0x01 · root access granted</code></sub>
 </p>

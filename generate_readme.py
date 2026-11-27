@@ -1,18 +1,12 @@
 import os
-from datetime import datetime, timezone
 
 SECTIONS_DIR = "sections"
 OUTPUT_FILE = "README.md"
 ORDER = [
     "hero.md",
     "about.md",
-    "focus.md",
-    "techstack.md",
-    "projects.md",
-    "whatibuild.md",
-    "stats.md",
-    "snake.md",
-    "philosophy.md",
+    "project.md",
+    "stack.md",
     "footer.md",
 ]
 
@@ -25,13 +19,7 @@ def generate_readme():
             with open(fpath, "r", encoding="utf-8") as f:
                 parts.append(f.read().strip())
 
-    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    full = "\n\n".join(parts)
-    full += (
-        "\n\n---\n\n"
-        '<p align="center"><sub><code>⟳ last sync: '
-        f"{stamp}</code></sub></p>\n"
-    )
+    full = "\n\n".join(parts) + "\n"
 
     with open(OUTPUT_FILE, "w", encoding="utf-8", newline="\n") as out:
         out.write(full)

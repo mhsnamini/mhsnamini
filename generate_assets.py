@@ -1,15 +1,11 @@
 #!/usr/bin/env python3
 """
-GOD ENGINE :: profile asset generator
--------------------------------------
-Builds the black + neon-green "root" theme assets:
+Profile asset generator — minimal black + neon-green "root" theme.
 
-    assets/banner.svg    terminal hero banner with matrix rain
-    assets/hacker.svg    hooded hacker built entirely from 0 and 1
-    assets/terminal.svg  live-looking whoami terminal card
-    assets/divider.svg   binary divider
+    assets/hero.svg                  animated binary rain + hooded hacker
+    assets/project-daneshjooyar.svg  featured project card
 
-Everything is deterministic (seeded) so the repo diff stays clean.
+Deterministic (seeded) so the repo diff stays clean.
 Run:  python generate_assets.py
 """
 
@@ -19,17 +15,13 @@ import random
 OUT_DIR = "assets"
 
 # ---------------------------------------------------------------- palette
-BG = "#030806"
-BLACK = "#000000"
+BG = "#020604"
 GREEN = "#00ff6a"
 GREEN_HI = "#8dffb9"
 GREEN_PALE = "#d9ffe8"
-GREEN_MID = "#1fc96a"
 GREEN_DIM = "#0a6b36"
 GREEN_DEEP = "#052e18"
 MONO = "Consolas, 'Courier New', monospace"
-
-W, H = 1200, 340
 
 
 def header(w, h):
@@ -39,173 +31,55 @@ def header(w, h):
     )
 
 
-# ---------------------------------------------------------------- defs
-DEFS = f"""
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#020604"/>
-      <stop offset="0.55" stop-color="#04100a"/>
-      <stop offset="1" stop-color="#010403"/>
-    </linearGradient>
+# ---------------------------------------------------------------- rain
+def rain_layer(width, height, step, cell, seed, dim, bright,
+               opacity=(0.12, 0.30), bright_ratio=0.15,
+               dur=(8.0, 16.0), prefix="r"):
+    """Falling 0/1 columns.
 
-    <linearGradient id="nameGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#eafff2"/>
-      <stop offset="0.45" stop-color="{GREEN}"/>
-      <stop offset="1" stop-color="#00b34a"/>
-    </linearGradient>
-
-    <linearGradient id="edgeFade" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="{GREEN}" stop-opacity="0"/>
-      <stop offset="0.15" stop-color="{GREEN}" stop-opacity="0.9"/>
-      <stop offset="0.85" stop-color="{GREEN}" stop-opacity="0.9"/>
-      <stop offset="1" stop-color="{GREEN}" stop-opacity="0"/>
-    </linearGradient>
-
-    <radialGradient id="aura" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="{GREEN}" stop-opacity="0.22"/>
-      <stop offset="0.55" stop-color="{GREEN}" stop-opacity="0.06"/>
-      <stop offset="1" stop-color="{GREEN}" stop-opacity="0"/>
-    </radialGradient>
-
-    <radialGradient id="faceVoid" cx="0.5" cy="0.55" r="0.62">
-      <stop offset="0" stop-color="#0b2416"/>
-      <stop offset="0.65" stop-color="#040c07"/>
-      <stop offset="1" stop-color="#000000"/>
-    </radialGradient>
-
-    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="6" result="b"/>
-      <feMerge>
-        <feMergeNode in="b"/>
-        <feMergeNode in="b"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-
-    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="3" result="b"/>
-      <feMerge>
-        <feMergeNode in="b"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-
-    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="4" fill="none"/>
-      <rect width="4" height="1" fill="#00ff6a" opacity="0.035"/>
-    </pattern>
-
-    <clipPath id="frameClip">
-      <rect x="28" y="28" width="1144" height="284" rx="12"/>
-    </clipPath>
-  </defs>
-"""
-
-
-# ---------------------------------------------------------------- helpers
-def matrix_rain(width, height, step=23, fs=13, seed=7):
-    """Dim binary rain used as background texture."""
+    Each column is a single text run, duplicated once and translated by one
+    full run height. Because both copies are identical, the SMIL loop is
+    seamless.
+    """
     rnd = random.Random(seed)
-    out = []
-    for x in range(6, width, step):
-        n = rnd.randint(4, 16)
-        y0 = rnd.randint(-140, height - 40)
-        bright = rnd.random() < 0.18
-        color = GREEN if bright else GREEN_DIM
-        op = rnd.uniform(0.16, 0.30) if not bright else rnd.uniform(0.28, 0.48)
-        chars = "".join(rnd.choice("01") for _ in range(n))
+    defs = []
+    groups = []
+    idx = 0
+
+    for x in range(step // 2, width, step):
+        n = int(height / cell) + 2
+        chars = [rnd.choice("01") for _ in range(n)]
+        is_bright = rnd.random() < bright_ratio
+        color = bright if is_bright else dim
+        op = rnd.uniform(*opacity) * (1.3 if is_bright else 1.0)
+        op = min(op, 0.92)
+
         spans = "".join(
-            f'<tspan x="{x}" dy="{0 if i == 0 else fs}">{c}</tspan>'
+            f'<tspan dy="{0 if i == 0 else cell}">{c}</tspan>'
             for i, c in enumerate(chars)
         )
-        out.append(
-            f'<text y="{y0}" font-family="{MONO}" font-size="{fs}" '
-            f'fill="{color}" opacity="{op:.2f}" xml:space="preserve">{spans}</text>'
+        cid = f"{prefix}{idx}"
+        defs.append(
+            f'<text id="{cid}" x="{x}" y="0" font-family="{MONO}" '
+            f'font-size="{cell * 0.86:.1f}" fill="{color}" '
+            f'xml:space="preserve">{spans}</text>'
         )
-    return "\n".join(out)
 
-
-def grid(width, height, step=40):
-    lines = []
-    for x in range(0, width, step):
-        lines.append(
-            f'<line x1="{x}" y1="0" x2="{x}" y2="{height}" stroke="{GREEN}" stroke-opacity="0.045"/>'
+        d = rnd.uniform(*dur)
+        begin = -rnd.uniform(0, d)
+        groups.append(
+            f'<g opacity="{op:.2f}">'
+            f'<animateTransform attributeName="transform" type="translate" '
+            f'from="0 {-height}" to="0 0" dur="{d:.1f}s" begin="{begin:.1f}s" '
+            f'repeatCount="indefinite"/>'
+            f'<use href="#{cid}"/><use href="#{cid}" y="{height}"/></g>'
         )
-    for y in range(0, height, step):
-        lines.append(
-            f'<line x1="0" y1="{y}" x2="{width}" y2="{y}" stroke="{GREEN}" stroke-opacity="0.045"/>'
-        )
-    return "\n".join(lines)
+        idx += 1
+
+    return f'<defs>{"".join(defs)}</defs>' + "".join(groups)
 
 
-# ---------------------------------------------------------------- banner
-def banner():
-    rain = matrix_rain(W, H, seed=11)
-    g = grid(W, H)
-    s = header(W, H) + DEFS + f"""
-  <rect width="{W}" height="{H}" fill="url(#bg)"/>
-  <g clip-path="url(#frameClip)">
-    {g}
-    {rain}
-    <rect width="{W}" height="{H}" fill="url(#scan)"/>
-    <ellipse cx="330" cy="200" rx="420" ry="220" fill="url(#aura)"/>
-  </g>
-
-  <!-- terminal frame -->
-  <rect x="28" y="28" width="1144" height="284" rx="12" fill="#000000" fill-opacity="0.42"
-        stroke="{GREEN}" stroke-opacity="0.30" stroke-width="1.2"/>
-  <path d="M28 70 H1172" stroke="{GREEN}" stroke-opacity="0.18"/>
-  <circle cx="56" cy="49" r="4.5" fill="{GREEN}" opacity="0.85"/>
-  <circle cx="74" cy="49" r="4.5" fill="{GREEN}" opacity="0.35"/>
-  <circle cx="92" cy="49" r="4.5" fill="{GREEN}" opacity="0.18"/>
-  <text x="120" y="54" font-family="{MONO}" font-size="13" fill="{GREEN_HI}" opacity="0.75">mhsnamini@github: ~/profile — zsh</text>
-  <text x="1080" y="54" font-family="{MONO}" font-size="12" fill="{GREEN}" opacity="0.45" text-anchor="end">[ ENCRYPTED ]</text>
-
-  <!-- glitch ghosts -->
-  <g font-family="{MONO}" font-size="82" font-weight="bold" letter-spacing="5" opacity="0.28">
-    <text x="61" y="178" fill="#00e5ff">MOHSEN AMINI</text>
-    <text x="67" y="178" fill="#ff2d75" opacity="0.6">MOHSEN AMINI</text>
-  </g>
-
-  <!-- name -->
-  <text x="64" y="178" font-family="{MONO}" font-size="82" font-weight="bold"
-        letter-spacing="5" fill="url(#nameGrad)" filter="url(#glow)">MOHSEN AMINI</text>
-
-  <!-- subtitle -->
-  <text x="66" y="212" font-family="{MONO}" font-size="17" fill="{GREEN_HI}" opacity="0.92"
-        letter-spacing="1.4">&gt; FULL-STACK ENGINEER   //   UI/UX ARCHITECT   //   FOUNDER @ UIXFORGE</text>
-
-  <!-- prompt -->
-  <text x="66" y="254" font-family="{MONO}" font-size="15" fill="{GREEN_PALE}" opacity="0.9">
-    <tspan fill="{GREEN}">root@mhsnamini</tspan><tspan fill="{GREEN_PALE}">:</tspan><tspan fill="{GREEN_HI}">~</tspan><tspan fill="{GREEN_PALE}">$ </tspan><tspan fill="{GREEN_PALE}" opacity="0.85">./init.sh --status</tspan>
-  </text>
-  <text x="66" y="280" font-family="{MONO}" font-size="15" fill="{GREEN}" filter="url(#softGlow)">[ OK ] access granted · building the future in 0s and 1s</text>
-
-  <!-- right status panel -->
-  <g font-family="{MONO}" font-size="13.5" fill="{GREEN_HI}">
-    <rect x="892" y="112" width="244" height="164" rx="8" fill="#000000" fill-opacity="0.55"
-          stroke="{GREEN}" stroke-opacity="0.22"/>
-    <text x="910" y="138" fill="{GREEN}" font-size="12.5" letter-spacing="2" opacity="0.85">[ SYSTEM STATUS ]</text>
-    <g opacity="0.9">
-      <text x="910" y="164">ACCESS <tspan fill="{GREEN}" dx="26">ROOT</tspan></text>
-      <text x="910" y="186">NODE   <tspan fill="{GREEN}" dx="26">01</tspan></text>
-      <text x="910" y="208">BUILD  <tspan fill="{GREEN}" dx="26">PASS</tspan></text>
-      <text x="910" y="230">UPTIME <tspan fill="{GREEN}" dx="26">99.9%</tspan></text>
-    </g>
-    <text x="910" y="258" fill="{GREEN_DIM}" font-size="12">0x01 · 0b01001101</text>
-  </g>
-
-  <!-- blinking cursor -->
-  <rect x="1148" y="240" width="9" height="16" fill="{GREEN}" opacity="0.9">
-    <animate attributeName="opacity" values="0.9;0;0.9" dur="1.1s" repeatCount="indefinite"/>
-  </rect>
-</svg>
-"""
-    return s
-
-
-# ---------------------------------------------------------------- hacker
-# hooded silhouette in a 640 x 640 box
+# ---------------------------------------------------------------- hooded figure
 HOOD = (
     "M14 620 "
     "C16 560 30 512 60 472 "
@@ -229,214 +103,228 @@ FACE = (
 )
 
 
-def binary_field(seed=3):
-    """Dense 0/1 grid, two passes: dim base + bright sparks."""
-    rnd = random.Random(seed)
-    rows = []
-    fs = 13.0
-    row_h = 15.0
-    cols = 85
-    cell = 7.6
+# ---------------------------------------------------------------- hero
+def hero():
+    W, H = 1200, 460
 
-    def spans(cells, skip_blank=False):
-        out = []
-        for i, c in enumerate(cells):
-            if skip_blank and c == " ":
-                continue
-            out.append(f'<tspan x="{i * cell:.1f}">{c}</tspan>')
-        return "".join(out)
+    bg_rain = rain_layer(
+        W, H, step=26, cell=16, seed=11,
+        dim=GREEN_DIM, bright=GREEN,
+        opacity=(0.10, 0.26), bright_ratio=0.14,
+        dur=(9.0, 18.0), prefix="b",
+    )
 
-    def row(y, body, fill, opacity):
-        return (
-            f'<text y="{y:.1f}" font-family="{MONO}" font-size="{fs}" fill="{fill}" '
-            f'opacity="{opacity:.2f}">{body}</text>'
-        )
+    figure_rain = rain_layer(
+        640, 640, step=13, cell=15, seed=5,
+        dim="#0fbf5a", bright=GREEN_HI,
+        opacity=(0.30, 0.62), bright_ratio=0.28,
+        dur=(5.0, 11.0), prefix="f",
+    )
 
-    y = 22.0
-    while y < 640:
-        base = "".join(rnd.choice("01") for _ in range(cols))
-        rows.append(row(y, spans(base), GREEN_MID, rnd.uniform(0.24, 0.48)))
-
-        # sparse bright sparks on top of the base field
-        spark = [c if rnd.random() < 0.07 else " " for c in base]
-        rows.append(row(y, spans(spark, skip_blank=True), GREEN_HI, rnd.uniform(0.5, 0.8)))
-        y += row_h
-    return "\n".join(rows)
-
-
-def hacker():
-    field = binary_field(seed=5)
-    w = h = 640
-    return header(w, h) + DEFS + f"""
-  <rect width="{w}" height="{h}" fill="none"/>
-  <ellipse cx="320" cy="300" rx="310" ry="300" fill="url(#aura)"/>
-
+    return header(W, H) + f"""
   <defs>
-    <clipPath id="hoodClip"><path d="{HOOD}"/></clipPath>
-    <linearGradient id="depth" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#000000" stop-opacity="0"/>
-      <stop offset="0.62" stop-color="#000000" stop-opacity="0.05"/>
-      <stop offset="1" stop-color="#000000" stop-opacity="0.55"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#010403"/>
+      <stop offset="0.5" stop-color="#04100a"/>
+      <stop offset="1" stop-color="#010302"/>
     </linearGradient>
+
+    <linearGradient id="nameGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2fff7"/>
+      <stop offset="0.42" stop-color="{GREEN}"/>
+      <stop offset="1" stop-color="#00a844"/>
+    </linearGradient>
+
+    <linearGradient id="rainFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.18" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="0.82" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="aura" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="{GREEN}" stop-opacity="0.20"/>
+      <stop offset="0.6" stop-color="{GREEN}" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="{GREEN}" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="faceVoid" cx="0.5" cy="0.55" r="0.62">
+      <stop offset="0" stop-color="#0b2416"/>
+      <stop offset="0.7" stop-color="#040c07"/>
+      <stop offset="1" stop-color="#000000"/>
+    </radialGradient>
+
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <mask id="fade">
+      <rect width="{W}" height="{H}" fill="url(#rainFade)"/>
+    </mask>
+
+    <clipPath id="hoodClip"><path d="{HOOD}"/></clipPath>
   </defs>
 
-  <!-- body made of 0 and 1 -->
-  <g clip-path="url(#hoodClip)">
-    <rect width="{w}" height="{h}" fill="#03100a"/>
-    {field}
-    <rect width="{w}" height="{h}" fill="url(#depth)"/>
-    <rect width="{w}" height="{h}" fill="url(#scan)"/>
+  <rect width="{W}" height="{H}" fill="url(#bg)"/>
+
+  <!-- background rain -->
+  <g mask="url(#fade)">
+    {bg_rain}
   </g>
 
-  <!-- hood rim light -->
-  <path d="{HOOD}" fill="none" stroke="{GREEN}" stroke-opacity="0.55" stroke-width="2" filter="url(#softGlow)"/>
-  <path d="{HOOD}" fill="none" stroke="{GREEN_PALE}" stroke-opacity="0.16" stroke-width="1"/>
+  <!-- figure aura -->
+  <ellipse cx="952" cy="250" rx="250" ry="240" fill="url(#aura)"/>
 
-  <!-- hood fold -->
-  <path d="M206 132 C252 96 388 96 434 132" fill="none"
-        stroke="{GREEN}" stroke-opacity="0.22" stroke-width="1.4"/>
+  <!-- ============ hooded hacker filled with live 0/1 rain ============ -->
+  <g transform="translate(742,18) scale(0.66)">
+    <!-- dark separation halo -->
+    <path d="{HOOD}" fill="none" stroke="#000000" stroke-opacity="0.85" stroke-width="16"/>
 
-  <!-- shoulder seams -->
-  <g fill="none" stroke="{GREEN}" stroke-opacity="0.20" stroke-width="1.6">
-    <path d="M182 396 C162 436 146 472 138 524"/>
-    <path d="M458 396 C478 436 494 472 502 524"/>
-    <path d="M150 372 C220 402 420 402 490 372"/>
+    <g clip-path="url(#hoodClip)">
+      <rect width="640" height="640" fill="#02100a"/>
+      {figure_rain}
+      <rect width="640" height="640" fill="#000000" opacity="0.18"/>
+    </g>
+
+    <path d="{HOOD}" fill="none" stroke="{GREEN}" stroke-opacity="0.75"
+          stroke-width="2.4" filter="url(#softGlow)"/>
+
+    <!-- hood fold -->
+    <path d="M206 132 C252 96 388 96 434 132" fill="none"
+          stroke="{GREEN}" stroke-opacity="0.20" stroke-width="1.6"/>
+
+    <!-- face void -->
+    <path d="{FACE}" fill="url(#faceVoid)" stroke="{GREEN}"
+          stroke-opacity="0.55" stroke-width="1.8"/>
+
+    <!-- eyes -->
+    <g filter="url(#glow)">
+      <rect x="276" y="238" width="28" height="6" rx="3" fill="{GREEN}"/>
+      <rect x="336" y="238" width="28" height="6" rx="3" fill="{GREEN}"/>
+    </g>
+    <g opacity="0.6">
+      <rect x="281" y="239" width="18" height="4" rx="2" fill="{GREEN_PALE}"/>
+      <rect x="341" y="239" width="18" height="4" rx="2" fill="{GREEN_PALE}"/>
+    </g>
+
+    <!-- drawstrings -->
+    <g stroke="{GREEN}" stroke-opacity="0.55" stroke-width="2.6" fill="none">
+      <path d="M300 352 C295 396 292 424 294 470"/>
+      <path d="M340 352 C345 396 348 424 346 470"/>
+    </g>
   </g>
 
-  <!-- the void inside the hood -->
-  <path d="{FACE}" fill="url(#faceVoid)" stroke="{GREEN}" stroke-opacity="0.5" stroke-width="1.6"/>
+  <!-- ============ name block ============ -->
+  <text x="72" y="112" font-family="{MONO}" font-size="13" fill="{GREEN}"
+        opacity="0.55" letter-spacing="2">[ root@mhsnamini ]</text>
 
-  <!-- glowing eyes -->
-  <g filter="url(#glow)">
-    <rect x="276" y="238" width="28" height="6" rx="3" fill="{GREEN}"/>
-    <rect x="336" y="238" width="28" height="6" rx="3" fill="{GREEN}"/>
-  </g>
-  <g opacity="0.55" filter="url(#softGlow)">
-    <rect x="281" y="239" width="18" height="4" rx="2" fill="{GREEN_PALE}"/>
-    <rect x="341" y="239" width="18" height="4" rx="2" fill="{GREEN_PALE}"/>
+  <g font-family="{MONO}" font-size="80" font-weight="bold" letter-spacing="4">
+    <text x="69" y="200" fill="#00e5ff" opacity="0.20">MOHSEN AMINI</text>
+    <text x="75" y="200" fill="#ff2d75" opacity="0.16">MOHSEN AMINI</text>
+    <text x="72" y="200" fill="url(#nameGrad)" filter="url(#glow)">MOHSEN AMINI</text>
   </g>
 
-  <!-- hoodie drawstrings -->
-  <g stroke="{GREEN}" stroke-opacity="0.6" stroke-width="2.6" fill="none" filter="url(#softGlow)">
-    <path d="M300 352 C295 396 292 424 294 470"/>
-    <path d="M340 352 C345 396 348 424 346 470"/>
+  <text x="74" y="240" font-family="{MONO}" font-size="16" fill="{GREEN_HI}"
+        letter-spacing="1.2">&gt; FULL-STACK ENGINEER · UI/UX ARCHITECT</text>
+  <text x="74" y="266" font-family="{MONO}" font-size="16" fill="{GREEN}"
+        opacity="0.62" letter-spacing="1.2">&gt; FOUNDER @ UIXFORGE</text>
+
+  <line x1="74" y1="300" x2="620" y2="300" stroke="{GREEN}" stroke-opacity="0.18"/>
+
+  <g font-family="{MONO}" font-size="12.5" fill="{GREEN_HI}" opacity="0.72">
+    <circle cx="80" cy="329" r="4" fill="{GREEN}" filter="url(#softGlow)">
+      <animate attributeName="opacity" values="1;0.15;1" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="96" y="334" letter-spacing="1.6">SYS.ONLINE · URMIA, IR</text>
+    <text x="330" y="334" letter-spacing="1.6" opacity="0.65">0x01 · 0b01001101</text>
   </g>
-  <circle cx="294" cy="473" r="3.6" fill="{GREEN}" opacity="0.85"/>
-  <circle cx="346" cy="473" r="3.6" fill="{GREEN}" opacity="0.85"/>
 </svg>
 """
 
 
-# ---------------------------------------------------------------- terminal
-def terminal():
-    w, h = 900, 340
-    lines = [
-        ("cmd", "root@mhsnamini:~$", " whoami"),
-        ("out", "mohsen amini :: full-stack engineer + ui architect", ""),
-        ("cmd", "root@mhsnamini:~$", " cat ./stack.json"),
-        ("out", '{ "core"  : ["python", "django", "javascript", "react"],', ""),
-        ("out", '  "design": ["figma", "design-systems", "motion"],', ""),
-        ("out", '  "infra" : ["docker", "postgres", "redis", "git"] }', ""),
-        ("cmd", "root@mhsnamini:~$", " ./mission.sh --status"),
-        ("ok", "[ OK ] uixforge :: premium ui systems :: v1.x", ""),
-    ]
-    body = []
-    y = 112
-    for kind, a, b in lines:
-        if kind == "cmd":
-            body.append(
-                f'<text x="56" y="{y}" font-family="{MONO}" font-size="15.5">'
-                f'<tspan fill="{GREEN}">{a}</tspan><tspan fill="{GREEN_PALE}">{b}</tspan></text>'
-            )
-        elif kind == "ok":
-            body.append(
-                f'<text x="56" y="{y}" font-family="{MONO}" font-size="15.5" '
-                f'fill="{GREEN}" filter="url(#softGlow)">{a}</text>'
-            )
-        else:
-            body.append(
-                f'<text x="56" y="{y}" font-family="{MONO}" font-size="15.5" '
-                f'fill="{GREEN_HI}" opacity="0.8">{a}</text>'
-            )
-        y += 28
+# ---------------------------------------------------------------- project card
+def project_card():
+    W, H = 900, 252
+    tags = ["JavaScript", "PWA", "Android", "RTL"]
+    tag_els = []
+    x = 42
+    for t in tags:
+        w = len(t) * 7.4 + 26
+        tag_els.append(
+            f'<rect x="{x:.1f}" y="178" width="{w:.1f}" height="26" rx="13" '
+            f'fill="{GREEN}" fill-opacity="0.06" stroke="{GREEN}" stroke-opacity="0.28"/>'
+            f'<text x="{x + w / 2:.1f}" y="195.5" text-anchor="middle" '
+            f'font-family="{MONO}" font-size="11.5" fill="{GREEN_HI}" '
+            f'letter-spacing="0.8">{t}</text>'
+        )
+        x += w + 9
 
-    return header(w, h) + DEFS + f"""
-  <rect width="{w}" height="{h}" rx="14" fill="#000000" fill-opacity="0.55"
-        stroke="{GREEN}" stroke-opacity="0.28"/>
-  <g clip-path="url(#termClip)">
-    <rect width="{w}" height="{h}" fill="url(#scan)"/>
-  </g>
+    return header(W, H) + f"""
   <defs>
-    <clipPath id="termClip"><rect width="{w}" height="{h}" rx="14"/></clipPath>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eafff2"/>
+      <stop offset="1" stop-color="{GREEN}"/>
+    </linearGradient>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="card"><rect width="{W}" height="{H}" rx="14"/></clipPath>
   </defs>
 
-  <path d="M0 58 H{w}" stroke="{GREEN}" stroke-opacity="0.16"/>
-  <circle cx="28" cy="29" r="5" fill="{GREEN}" opacity="0.8"/>
-  <circle cx="48" cy="29" r="5" fill="{GREEN}" opacity="0.3"/>
-  <circle cx="68" cy="29" r="5" fill="{GREEN}" opacity="0.15"/>
-  <text x="96" y="34" font-family="{MONO}" font-size="13" fill="{GREEN_HI}" opacity="0.7">/bin/zsh — mhsnamini — 120x34</text>
-  <text x="{w - 28}" y="34" font-family="{MONO}" font-size="12" fill="{GREEN}" opacity="0.4" text-anchor="end">0x01</text>
-
-  {''.join(body)}
-
-  <rect x="56" y="{y - 16}" width="9" height="17" fill="{GREEN}" opacity="0.9">
-    <animate attributeName="opacity" values="0.9;0;0.9" dur="1.05s" repeatCount="indefinite"/>
-  </rect>
-</svg>
-"""
-
-
-# ---------------------------------------------------------------- status strip
-def status_strip():
-    w, h = 1100, 44
-    fs = 12.5
-    items = [
-        ("SYS.ONLINE", True),
-        ("FULL-STACK ENGINEER", False),
-        ("UI / UX ARCHITECT", False),
-        ("FOUNDER @ UIXFORGE", False),
-        ("URMIA · IR", False),
-    ]
-    char_w = fs * 0.63 + 1.6
-    gap = 12
-    widths = [
-        len(label) * char_w + (48 if dot else 34) for label, dot in items
-    ]
-    total = sum(widths) + gap * (len(items) - 1)
-    x = (w - total) / 2
-    pills = []
-    for (label, dot), pw in zip(items, widths):
-        pills.append(
-            f'<rect x="{x:.1f}" y="7" width="{pw:.1f}" height="30" rx="15" '
-            f'fill="{GREEN}" fill-opacity="0.05" stroke="{GREEN}" stroke-opacity="0.32"/>'
-        )
-        tx = x + pw / 2 + (7 if dot else 0)
-        if dot:
-            pills.append(
-                f'<circle cx="{x + 19:.1f}" cy="22" r="3.4" fill="{GREEN}" filter="url(#softGlow)"/>'
-            )
-        pills.append(
-            f'<text x="{tx:.1f}" y="26.5" text-anchor="middle" font-family="{MONO}" '
-            f'font-size="{fs}" fill="{GREEN_HI}" letter-spacing="1.6">{label}</text>'
-        )
-        x += pw + gap
-
-    return header(w, h) + DEFS + f"""
-  <g>{''.join(pills)}</g>
-</svg>
-"""
-
-
-# ---------------------------------------------------------------- divider
-def divider():
-    w, h = 1200, 46
-    return header(w, h) + f"""
-  <line x1="0" y1="23" x2="1200" y2="23" stroke="url(#edgeFade)" stroke-width="1"/>
-  <rect x="452" y="14" width="296" height="18" fill="#030806"/>
-  <g font-family="{MONO}" font-size="13" fill="{GREEN}" letter-spacing="7" text-anchor="middle">
-    <text x="600" y="28" opacity="0.9">0 1 0 1 1 0 1 0</text>
+  <rect width="{W}" height="{H}" rx="14" fill="#000000" fill-opacity="0.55"
+        stroke="{GREEN}" stroke-opacity="0.26"/>
+  <g clip-path="url(#card)">
+    <rect width="{W}" height="{H}" fill="#00ff6a" opacity="0.012"/>
+    <g opacity="0.07" font-family="{MONO}" font-size="11" fill="{GREEN}">
+      <text x="452" y="96">0101 0011 0100</text>
+      <text x="470" y="118">1100 1011 0010</text>
+      <text x="452" y="140">0011 0100 1010</text>
+    </g>
   </g>
-  <rect x="452" y="14" width="296" height="18" fill="none" stroke="{GREEN}" stroke-opacity="0.14"/>
+
+  <!-- window chrome -->
+  <path d="M0 48 H{W}" stroke="{GREEN}" stroke-opacity="0.14"/>
+  <circle cx="26" cy="24" r="4.5" fill="{GREEN}" opacity="0.8"/>
+  <circle cx="44" cy="24" r="4.5" fill="{GREEN}" opacity="0.3"/>
+  <circle cx="62" cy="24" r="4.5" fill="{GREEN}" opacity="0.15"/>
+  <text x="84" y="28" font-family="{MONO}" font-size="12" fill="{GREEN_HI}"
+        opacity="0.6">~/projects/daneshjooyar</text>
+
+  <!-- live status -->
+  <g>
+    <circle cx="770" cy="24" r="4.5" fill="{GREEN}" filter="url(#softGlow)">
+      <animate attributeName="opacity" values="1;0.15;1" dur="1.6s" repeatCount="indefinite"/>
+    </circle>
+    <text x="784" y="28" font-family="{MONO}" font-size="11.5" fill="{GREEN}"
+          letter-spacing="1.6">LIVE</text>
+  </g>
+
+  <!-- title -->
+  <text x="42" y="118" font-family="{MONO}" font-size="38" font-weight="bold"
+        letter-spacing="2" fill="url(#titleGrad)" filter="url(#softGlow)">DANESHJOOYAR</text>
+  <text x="42" y="148" font-family="{MONO}" font-size="14" fill="{GREEN_PALE}"
+        opacity="0.85">Persian student-life platform — Android app + installable PWA.</text>
+
+  {''.join(tag_els)}
+
+  <!-- right meta -->
+  <g font-family="{MONO}" text-anchor="end">
+    <text x="858" y="118" font-size="11.5" fill="{GREEN}" opacity="0.55"
+          letter-spacing="1.2">mhsnamini.github.io</text>
+    <text x="858" y="140" font-size="13" fill="{GREEN_HI}"
+          letter-spacing="1.2">/daneshjooyar</text>
+    <text x="858" y="196" font-size="11.5" fill="{GREEN}" opacity="0.45"
+          letter-spacing="1.2">↗ open live demo</text>
+  </g>
 </svg>
 """
 
@@ -444,11 +332,8 @@ def divider():
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     assets = {
-        "banner.svg": banner(),
-        "hacker.svg": hacker(),
-        "terminal.svg": terminal(),
-        "status.svg": status_strip(),
-        "divider.svg": divider(),
+        "hero.svg": hero(),
+        "project-daneshjooyar.svg": project_card(),
     }
     for name, svg in assets.items():
         path = os.path.join(OUT_DIR, name)
