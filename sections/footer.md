@@ -1,25 +1,25 @@
-![divider](https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif)
+<p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
 
-## 📬 Let's Connect
+<h2 align="center"><code>&gt; ssh contact@mhsnamini</code></h2>
 
 <p align="center">
   <a href="https://github.com/mhsnamini">
-    <img src="https://img.shields.io/badge/GitHub-@mhsnamini-0D1117?style=for-the-badge&logo=github&logoColor=white&labelColor=0D1117&color=8A2BE2" />
+    <img src="https://img.shields.io/badge/GitHub-mhsnamini-0b6b35?style=for-the-badge&labelColor=000000&logo=github&logoColor=00ff6a" alt="GitHub" />
   </a>
   <a href="https://t.me/mhsn_ce">
-    <img src="https://img.shields.io/badge/Telegram-@mhsn_ce-0D1117?style=for-the-badge&logo=telegram&logoColor=26A5E4&labelColor=0D1117&color=26A5E4" />
+    <img src="https://img.shields.io/badge/Telegram-mhsn__ce-0b6b35?style=for-the-badge&labelColor=000000&logo=telegram&logoColor=00ff6a" alt="Telegram" />
   </a>
-  <a href="mohsenamini.officiall@gmail.com">
-    <img src="https://img.shields.io/badge/Email-Contact_Me-0D1117?style=for-the-badge&logo=gmail&logoColor=EA4335&labelColor=0D1117&color=EA4335" />
+  <a href="mailto:mohsenamini.officiall@gmail.com">
+    <img src="https://img.shields.io/badge/Email-Contact_Me-0b6b35?style=for-the-badge&labelColor=000000&logo=gmail&logoColor=00ff6a" alt="Email" />
   </a>
 </p>
 
 <br>
 
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12,14,15&height=80&section=footer" width="100%"/>
+  <code>0x01 · ROOT ACCESS GRANTED · SEE YOU ON THE OTHER SIDE</code>
 </p>
 
-<div align="center">
-  <sub>⚡ <strong>UIXForge</strong> — Crafting premium user experiences, one component at a time.</sub>
-</div>
+<p align="center">
+  <sub><strong>UIXForge</strong> — crafting premium user experiences, one component at a time.</sub>
+</p>

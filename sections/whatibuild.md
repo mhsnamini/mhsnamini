@@ -1,12 +1,16 @@
-## 🏗️ What I Build
+<p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
+
+<h2 align="center"><code>&gt; what i build</code></h2>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Full%20Stack%20Apps-0D1117?style=for-the-badge&logo=python&logoColor=FFD700&labelColor=0D1117&color=FFD700" />
-  <img src="https://img.shields.io/badge/Django%20Platforms-0D1117?style=for-the-badge&logo=django&logoColor=44B78B&labelColor=0D1117&color=44B78B" />
-  <img src="https://img.shields.io/badge/UI%20Libraries-0D1117?style=for-the-badge&logo=storybook&logoColor=FF4785&labelColor=0D1117&color=FF4785" />
-  <img src="https://img.shields.io/badge/Design%20Systems-0D1117?style=for-the-badge&logo=figma&logoColor=F24E1E&labelColor=0D1117&color=F24E1E" />
-  <img src="https://img.shields.io/badge/Telegram%20Bots-0D1117?style=for-the-badge&logo=telegram&logoColor=26A5E4&labelColor=0D1117&color=26A5E4" />
-  <img src="https://img.shields.io/badge/Motion%20Graphics-0D1117?style=for-the-badge&logo=adobeaftereffects&logoColor=9999FF&labelColor=0D1117&color=9999FF" />
-  <img src="https://img.shields.io/badge/Dashboards-0D1117?style=for-the-badge&logo=grafana&logoColor=F46800&labelColor=0D1117&color=F46800" />
-  <img src="https://img.shields.io/badge/Landing%20Pages-0D1117?style=for-the-badge&logo=vite&logoColor=646CFF&labelColor=0D1117&color=646CFF" />
+  <img src="https://img.shields.io/badge/STACK-Full_Stack_Apps-0b6b35?style=for-the-badge&labelColor=000000&logo=python&logoColor=00ff6a" alt="Full Stack Apps" />
+  <img src="https://img.shields.io/badge/FRAMEWORK-Django-0b6b35?style=for-the-badge&labelColor=000000&logo=django&logoColor=00ff6a" alt="Django" />
+  <img src="https://img.shields.io/badge/DESIGN-UI_Systems-0b6b35?style=for-the-badge&labelColor=000000&logo=figma&logoColor=00ff6a" alt="UI Systems" />
+  <img src="https://img.shields.io/badge/BOTS-Telegram-0b6b35?style=for-the-badge&labelColor=000000&logo=telegram&logoColor=00ff6a" alt="Telegram Bots" />
+</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/DATA-Dashboards-0b6b35?style=for-the-badge&labelColor=000000&logo=grafana&logoColor=00ff6a" alt="Dashboards" />
+  <img src="https://img.shields.io/badge/SYSTEM-Design_Systems-0b6b35?style=for-the-badge&labelColor=000000&logo=storybook&logoColor=00ff6a" alt="Design Systems" />
+  <img src="https://img.shields.io/badge/WEB-PWAs-0b6b35?style=for-the-badge&labelColor=000000&logo=googlechrome&logoColor=00ff6a" alt="PWAs" />
+  <img src="https://img.shields.io/badge/CI-Automation-0b6b35?style=for-the-badge&labelColor=000000&logo=githubactions&logoColor=00ff6a" alt="Automation" />
 </p>

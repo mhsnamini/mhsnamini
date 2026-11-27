@@ -1,26 +1,22 @@
-![divider](https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif)
+<p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
 
-## 📊 GitHub Dashboard
+<h2 align="center"><code>&gt; ./metrics --live</code></h2>
 
-<!-- آمار کلی + زبان‌ها -->
 <p align="center">
-  <img height="180em" src="https://github-readme-stats.vercel.app/api?username=mhsnamini&show_icons=true&theme=radical&hide_border=true&count_private=true&include_all_commits=true&bg_color=0D1117&title_color=FFD700&icon_color=FFD700&text_color=FFFFFF&ring_color=FFD700" />
-  <img height="180em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=mhsnamini&layout=compact&theme=radical&hide_border=true&langs_count=8&bg_color=0D1117&title_color=FFD700&text_color=FFFFFF" />
+  <img height="170em" src="https://github-readme-stats.vercel.app/api?username=mhsnamini&show_icons=true&count_private=true&include_all_commits=true&hide_border=true&bg_color=030806&title_color=00ff6a&icon_color=00ff6a&text_color=d9ffe8&ring_color=00ff6a" alt="GitHub stats" />
+  <img height="170em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=mhsnamini&layout=compact&langs_count=8&hide_border=true&bg_color=030806&title_color=00ff6a&text_color=d9ffe8" alt="Top languages" />
 </p>
 
-<!-- استریک -->
 <p align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=mhsnamini&theme=dark&hide_border=true&background=0D1117&stroke=FFD700&ring=FFD700&fire=FFD700&currStreakNum=FFFFFF&sideNums=FFFFFF&currStreakLabel=FFD700&sideLabels=FFD700&dates=FFFFFF" />
+  <img src="https://github-readme-streak-stats.herokuapp.com/?user=mhsnamini&hide_border=true&background=030806&stroke=0a7a3c&ring=00ff6a&fire=00ff6a&currStreakNum=00ff6a&currStreakLabel=00ff6a&sideNums=d9ffe8&sideLabels=00ff6a&dates=1fc96a" alt="GitHub streak" />
 </p>
 
-<!-- نمودار فعالیت -->
 <p align="center">
   <a href="https://github.com/ashutosh00710/github-readme-activity-graph">
-    <img src="https://github-readme-activity-graph.vercel.app/graph?username=mhsnamini&bg_color=0d1117&color=FFD700&line=FFD700&point=FFFFFF&area=true&hide_border=true&area_color=FFD700&title_color=FFD700&point_color=FFFFFF" />
+    <img src="https://github-readme-activity-graph.vercel.app/graph?username=mhsnamini&bg_color=030806&color=00ff6a&line=00ff6a&point=d9ffe8&area=true&area_color=0a7a3c&title_color=00ff6a&hide_border=true" alt="Activity graph" />
   </a>
 </p>
 
-<!-- تروفی‌ها -->
 <p align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=mhsnamini&theme=darkhub&no-frame=true&column=7&margin-w=15&row=2" />
+  <img src="https://github-profile-trophy.vercel.app/?username=mhsnamini&theme=matrix&no-frame=true&no-bg=true&column=7&margin-w=12&margin-h=12" alt="Trophies" />
 </p>

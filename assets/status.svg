@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="44" viewBox="0 0 1100 44" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#020604"/>
+      <stop offset="0.55" stop-color="#04100a"/>
+      <stop offset="1" stop-color="#010403"/>
+    </linearGradient>
+
+    <linearGradient id="nameGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eafff2"/>
+      <stop offset="0.45" stop-color="#00ff6a"/>
+      <stop offset="1" stop-color="#00b34a"/>
+    </linearGradient>
+
+    <linearGradient id="edgeFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00ff6a" stop-opacity="0"/>
+      <stop offset="0.15" stop-color="#00ff6a" stop-opacity="0.9"/>
+      <stop offset="0.85" stop-color="#00ff6a" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#00ff6a" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="aura" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#00ff6a" stop-opacity="0.22"/>
+      <stop offset="0.55" stop-color="#00ff6a" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#00ff6a" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="faceVoid" cx="0.5" cy="0.55" r="0.62">
+      <stop offset="0" stop-color="#0b2416"/>
+      <stop offset="0.65" stop-color="#040c07"/>
+      <stop offset="1" stop-color="#000000"/>
+    </radialGradient>
+
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="none"/>
+      <rect width="4" height="1" fill="#00ff6a" opacity="0.035"/>
+    </pattern>
+
+    <clipPath id="frameClip">
+      <rect x="28" y="28" width="1144" height="284" rx="12"/>
+    </clipPath>
+  </defs>
+
+  <g><rect x="83.4" y="7" width="142.8" height="30" rx="15" fill="#00ff6a" fill-opacity="0.05" stroke="#00ff6a" stroke-opacity="0.32"/><circle cx="102.4" cy="22" r="3.4" fill="#00ff6a" filter="url(#softGlow)"/><text x="161.8" y="26.5" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="12.5" fill="#8dffb9" letter-spacing="1.6">SYS.ONLINE</text><rect x="238.2" y="7" width="214.0" height="30" rx="15" fill="#00ff6a" fill-opacity="0.05" stroke="#00ff6a" stroke-opacity="0.32"/><text x="345.2" y="26.5" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="12.5" fill="#8dffb9" letter-spacing="1.6">FULL-STACK ENGINEER</text><rect x="464.2" y="7" width="195.1" height="30" rx="15" fill="#00ff6a" fill-opacity="0.05" stroke="#00ff6a" stroke-opacity="0.32"/><text x="561.7" y="26.5" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="12.5" fill="#8dffb9" letter-spacing="1.6">UI / UX ARCHITECT</text><rect x="671.3" y="7" width="204.5" height="30" rx="15" fill="#00ff6a" fill-opacity="0.05" stroke="#00ff6a" stroke-opacity="0.32"/><text x="773.6" y="26.5" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="12.5" fill="#8dffb9" letter-spacing="1.6">FOUNDER @ UIXFORGE</text><rect x="887.8" y="7" width="128.8" height="30" rx="15" fill="#00ff6a" fill-opacity="0.05" stroke="#00ff6a" stroke-opacity="0.32"/><text x="952.2" y="26.5" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="12.5" fill="#8dffb9" letter-spacing="1.6">URMIA · IR</text></g>
+</svg>

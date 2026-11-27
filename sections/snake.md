@@ -1,11 +1,7 @@
-![divider](https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif)
+<p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
 
-## 🐍 Contribution Snake
+<h2 align="center"><code>&gt; tail -f ./contributions</code></h2>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mhsnamini/mhsnamini/output/github-contribution-grid-snake-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/mhsnamini/mhsnamini/output/github-contribution-grid-snake.svg">
-    <img alt="github-snake" src="https://raw.githubusercontent.com/mhsnamini/mhsnamini/output/github-contribution-grid-snake-dark.svg" />
-  </picture>
+  <img src="https://raw.githubusercontent.com/mhsnamini/mhsnamini/output/github-contribution-grid-snake-dark.svg" alt="contribution snake" width="100%" />
 </p>

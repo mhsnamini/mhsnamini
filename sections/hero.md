@@ -1,13 +1,21 @@
 <p align="center">
-  <img src="./banner.png" alt="Mohsen Amini Banner" width="100%" />
+  <img src="./assets/banner.svg" alt="Mohsen Amini — root access granted" width="100%" />
 </p>
-
-<h1 align="center">
-  <a href="https://git.io/typing-svg">
-    <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=35&duration=2800&pause=1000&color=FFD700&center=true&vCenter=true&width=600&lines=Mohsen+Amini;Full+Stack+Developer;UI%2FUX+Designer;Creator+of+UIXForge" alt="Typing SVG" />
-  </a>
-</h1>
 
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12,14,15&height=100&section=header&text=&fontSize=0" width="100%"/>
+  <a href="https://github.com/mhsnamini">
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=23&duration=2800&pause=900&color=00FF6A&center=true&vCenter=true&width=780&height=46&lines=root%40mhsnamini%3A~%24+whoami;Full-Stack+Engineer;UI%2FUX+Architect;Founder+%40+UIXForge;01001101+01000001" alt="typing" />
+  </a>
 </p>
+
+<p align="center">
+  <img src="./assets/status.svg" alt="system status" width="100%" />
+</p>
+
+<!--
+  ┌──────────────────────────────────────────────────────────────┐
+  │  access granted. welcome to the machine.                     │
+  │  if you are reading the source, you are one of us.           │
+  │  0x01 · 0b01001101 01000001                                  │
+  └──────────────────────────────────────────────────────────────┘
+-->

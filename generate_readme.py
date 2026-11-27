@@ -1,5 +1,5 @@
 import os
-from datetime import datetime
+from datetime import datetime, timezone
 
 SECTIONS_DIR = "sections"
 OUTPUT_FILE = "README.md"
@@ -16,6 +16,7 @@ ORDER = [
     "footer.md",
 ]
 
+
 def generate_readme():
     parts = []
     for fname in ORDER:
@@ -23,11 +24,19 @@ def generate_readme():
         if os.path.exists(fpath):
             with open(fpath, "r", encoding="utf-8") as f:
                 parts.append(f.read().strip())
+
+    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     full = "\n\n".join(parts)
-    full += f"\n\n---\n\n<sub>✨ آخرین بروزرسانی خودکار: {datetime.utcnow().strftime('%Y-%m-%d %H:%M UTC')}</sub>\n"
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as out:
+    full += (
+        "\n\n---\n\n"
+        '<p align="center"><sub><code>⟳ last sync: '
+        f"{stamp}</code></sub></p>\n"
+    )
+
+    with open(OUTPUT_FILE, "w", encoding="utf-8", newline="\n") as out:
         out.write(full)
-    print("✅ README.md با تم طلایی ساخته شد!")
+    print("OK - README.md rebuilt (black + neon green theme).")
+
 
 if __name__ == "__main__":
     generate_readme()
